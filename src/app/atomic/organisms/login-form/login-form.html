@@ -1,8 +1,8 @@
 <div class="login-container">
-  <h1 class="text-xl font-bold text-white text-center mb-6">INICIO SESION</h1>
+  <h1 class="text-xl font-bold text-black text-center mb-6">INICIO SESION</h1>
 
-  <div class="bg-mint-light p-6 rounded-md"> 
-    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="bg-mint-light p-6 rounded-md flex flex-col"> 
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex-grow">
       <app-form-field
         label="CUENTA:"
         type="text"
@@ -18,15 +18,27 @@
       >
       </app-form-field>
       
-      <div class="mt-8">
-        <app-button [label]="submitLabel" type="submit"></app-button> 
+      <div class="flex flex-col items-center mt-8 space-y-4"> 
+        <app-button 
+          [label]="submitLabel" 
+          type="submit" 
+          class="!w-4/5"
+        ></app-button> 
+        
+        <app-button
+          label="REGISTRARSE"
+          [routerLink]="['/register']"
+          class="!w-4/5"
+        ></app-button>
       </div>
     </form>
     
-    <app-button
-      label="REGISTRARSE"
-      [routerLink]="['/register']"
-      class="mt-4"
-    ></app-button>
+    <div class="mt-8 flex justify-start">
+      <app-button 
+        [isIconOnly]="true" 
+        routerLink="/" 
+        ariaLabel="Ir a Inicio"
+      ></app-button>
+    </div>
   </div>
 </div>
