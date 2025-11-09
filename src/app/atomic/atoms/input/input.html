@@ -1,0 +1,11 @@
+<mat-form-field appearance="outline" class="w-full">
+  <mat-label>{{ placeholder }}</mat-label>
+  <input matInput [type]="type" [placeholder]="placeholder">
+  <button *ngIf="icon" mat-icon-button matSuffix>
+    <mat-icon matSuffix *ngIf="icon">{{ icon }}</mat-icon>
+  </button>
+  <mat-error *ngIf="control?.invalid && control?.touched">
+    Campo inválido
+  </mat-error>
+</mat-form-field>
+

@@ -1,0 +1,32 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+  <div class="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
+    <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Iniciar Sesión</h1>
+    
+    <div class="mb-4">
+      <app-input 
+        placeholder="Correo electrónico" 
+        type="email"
+        icon="email">
+      </app-input>
+    </div>
+
+    <div class="mb-6">
+      <app-input 
+        placeholder="Contraseña" 
+        type="password"
+        icon="lock">
+      </app-input>
+    </div>
+
+    <app-button 
+      label="Iniciar Sesión" 
+      color="primary" 
+      icon="login">
+    </app-button>
+
+    <div class="mt-4 text-center flex items-center justify-center">
+      <app-icon name="info" size="20" color="#1976d2"></app-icon>
+      <p class="text-sm text-gray-600 ml-2">¿Olvidaste tu contraseña?</p>
+    </div>
+  </div>
+</div>
