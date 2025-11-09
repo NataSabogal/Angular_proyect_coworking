@@ -2,20 +2,24 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-button',
-  standalone: false,
+  standalone: false, // ¡Tu configuración!
   templateUrl: './button.html',
   styleUrls: ['./button.scss']
 })
 export class ButtonComponent {
-  @Input() label = 'Enviar';
-  @Input() color: 'primary' | 'accent' | 'warn' = 'primary';
+  @Input() label: string = '';
   @Input() type: 'button' | 'submit' | 'reset' = 'button';
-  @Input() disabled = false;
   @Input() icon?: string;
-  @Output() clicked = new EventEmitter<void>();
+  @Input() disabled: boolean = false;
+  @Input() routerLink?: string | any[]; // Para manejar la navegación (ej: /login)
+  @Input() ariaLabel?: string;
+  
+  // NUEVO: Bandera para identificar si es el botón de la casita
+  @Input() isIconOnly: boolean = false; 
 
-  onClick(): void {
-    if (!this.disabled) this.clicked.emit();
+  @Output() click = new EventEmitter<void>();
+
+  onClick() {
+    this.click.emit();
   }
 }
-

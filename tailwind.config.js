@@ -1,11 +1,16 @@
 module.exports = {
   content: [
-    "./src/**/*.{html,ts}"
+    "./src/**/*.{html,ts}",
   ],
   theme: {
-    extend: {}
+    extend: {
+      colors: {
+        'mint': {
+          'light': '#A4F4CF', 
+          'button': '#60E6D8', 
+        },
+      },
+    },
   },
-  plugins: []
+  plugins: [],
 }
-
-

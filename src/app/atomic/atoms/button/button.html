@@ -1,10 +1,27 @@
-<button mat-raised-button
-        [color]="color"
-        [type]="type"
-        [disabled]="disabled"
-        (click)="onClick()"
-        class="w-full flex items-center justify-center gap-2 rounded-lg font-semibold">
-  <mat-icon *ngIf="icon">{{ icon }}</mat-icon>
-  {{ label }}
-</button>
+<ng-container *ngIf="isIconOnly">
+  <button 
+    mat-icon-button 
+    [routerLink]="routerLink" 
+    [attr.aria-label]="ariaLabel || label"
+    class="w-12 h-12 rounded-full !bg-white shadow-xl flex items-center justify-center p-0 m-0"
+    [disabled]="disabled"
+    (click)="onClick()"
+  >
+    <app-icon name="home" color="black" size="30"></app-icon>
+  </button>
+</ng-container>
 
+<ng-container *ngIf="!isIconOnly">
+  <button 
+    mat-raised-button
+    [type]="type"
+    [disabled]="disabled"
+    (click)="onClick()"
+    [routerLink]="routerLink" 
+    
+    class="w-full !bg-mint-button !text-white !rounded-full !py-3 !text-lg !font-semibold" 
+  >
+    <mat-icon *ngIf="icon">{{ icon }}</mat-icon>
+    {{ label }}
+  </button>
+</ng-container>

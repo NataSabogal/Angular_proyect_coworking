@@ -1,27 +1,32 @@
-<form
-  [formGroup]="form"
-  (ngSubmit)="onSubmit()"
-  class="flex flex-col gap-3 w-full max-w-sm"
->
-  <app-form-field
-    label="Correo electrónico"
-    placeholder="usuario@correo.com"
-    type="email"
-    [control]="getControl('username')"
-  >
-  </app-form-field>
-  <app-form-field
-    label="Contraseña"
-    placeholder="Tu contraseña"
-    type="password"
-    [control]="getControl('password')"
-  >
-  </app-form-field>
-  <app-button [label]="submitLabel" color="primary" type="submit"> </app-button>
-  <a
-    (click)="forgotPassword.emit()"
-    class="text-sm text-blue-600 hover:underline text-center cursor-pointer"
-  >
-    ¿Olvidaste tu contraseña?
-  </a>
-</form>
+<div class="login-container">
+  <h1 class="text-xl font-bold text-white text-center mb-6">INICIO SESION</h1>
+
+  <div class="bg-mint-light p-6 rounded-md"> 
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <app-form-field
+        label="CUENTA:"
+        type="text"
+        [control]="getControl('username')"
+      >
+      </app-form-field>
+
+      <app-form-field
+        label="CONTRASEÑA:"
+        type="password"
+        [control]="getControl('password')"
+        class="mt-4"
+      >
+      </app-form-field>
+      
+      <div class="mt-8">
+        <app-button [label]="submitLabel" type="submit"></app-button> 
+      </div>
+    </form>
+    
+    <app-button
+      label="REGISTRARSE"
+      [routerLink]="['/register']"
+      class="mt-4"
+    ></app-button>
+  </div>
+</div>

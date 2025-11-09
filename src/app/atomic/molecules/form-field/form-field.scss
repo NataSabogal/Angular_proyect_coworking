@@ -1,3 +1,31 @@
-:host {
-  display: block;
+/* Estilos para forzar el Input a parecer una línea (Mockup) */
+:host ::ng-deep {
+
+  // Eliminar el fondo de la apariencia "fill"
+  .mat-mdc-text-field-wrapper.mdc-text-field--fill {
+    background-color: transparent !important;
+  }
+  
+  // Eliminar el padding extra
+  .mat-mdc-form-field-flex {
+    padding: 0 0 4px 0 !important; /* Ajuste fino del padding */
+    align-items: flex-end; 
+  }
+
+  // Ocultar la capa de foco/hover de Material
+  .mat-mdc-text-field-wrapper.mdc-text-field--fill .mat-mdc-form-field-focus-overlay {
+    background-color: transparent !important;
+  }
+  
+  // Establecer el color de la línea inferior (si no es negro por defecto)
+  .mdc-line-ripple::before, .mdc-line-ripple::after {
+    border-color: black !important;
+  }
+  
+  // El texto debe ser negro y tener espacio
+  .mat-mdc-form-field-input-control {
+    color: black !important;
+    padding-bottom: 4px !important; 
+    border-bottom: 1px solid black; /* Redundancia de seguridad */
+  }
 }
