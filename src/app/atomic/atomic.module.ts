@@ -17,12 +17,13 @@ import { DesignShowcaseComponent } from './pages/design-showcase/design-showcase
 
 // Agregar solo para probar el sistema de diseño
 import { RouterModule, Routes } from '@angular/router';
-const atomicRoutes: Routes = [  
-	{     
-		// Segmento restante: 'pages/design-showcase'    
-		path: 'pages/design-showcase',     
-		component: DesignShowcaseComponent   
-	}
+import { RegisterFormComponent } from './organisms/register-form/register-form';
+const atomicRoutes: Routes = [
+  {
+    // Segmento restante: 'pages/design-showcase'    
+    path: 'pages/design-showcase',
+    component: DesignShowcaseComponent
+  }
 ];
 
 @NgModule({
@@ -34,7 +35,8 @@ const atomicRoutes: Routes = [
     FormFieldComponent,
     LoginFormComponent,
     AuthTemplateComponent,
-    DesignShowcaseComponent
+    DesignShowcaseComponent,
+    RegisterFormComponent
   ],
   imports: [
     CommonModule,
@@ -43,7 +45,7 @@ const atomicRoutes: Routes = [
     MatInputModule,
     MatIconModule,
     MatFormFieldModule
-    ,RouterModule.forChild(atomicRoutes)// Agregar solo para probar el sistema de diseño
+    , RouterModule.forChild(atomicRoutes)// Agregar solo para probar el sistema de diseño
   ],
   exports: [
     ButtonComponent,
@@ -53,7 +55,8 @@ const atomicRoutes: Routes = [
     FormFieldComponent,
     LoginFormComponent,
     AuthTemplateComponent,
-    DesignShowcaseComponent
+    DesignShowcaseComponent,
+    RegisterFormComponent
   ]
 })
-export class AtomicModule {}
+export class AtomicModule { }
