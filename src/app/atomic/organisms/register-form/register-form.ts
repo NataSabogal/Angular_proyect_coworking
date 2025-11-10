@@ -12,7 +12,6 @@ export class RegisterFormComponent {
   @Output() submitForm = new EventEmitter<void>();
 
   constructor(private fb: FormBuilder) {
-    // Definición de formulario por defecto (si no se pasa como input)
     if (!this.form) {
       this.form = this.fb.group({
         nombre: ['', [Validators.required]],
@@ -22,7 +21,6 @@ export class RegisterFormComponent {
         password: ['', [Validators.required, Validators.minLength(6)]],
         confirmPassword: ['', [Validators.required]]
       });
-      // Aquí podrías agregar un validador personalizado para confirmar contraseña
     }
   }
 

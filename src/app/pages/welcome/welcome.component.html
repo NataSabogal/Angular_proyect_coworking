@@ -1,0 +1,42 @@
+<div class="relative h-screen w-full overflow-hidden">
+  <!-- Header -->
+  <div class="absolute top-0 left-0 right-0 z-20 p-6 flex justify-between items-center">
+    <h1 class="text-4xl font-light text-gray-800">Coworking</h1>
+    
+    <!-- User Icon Button -->
+    <button mat-icon-button class="user-icon-btn">
+      <mat-icon class="text-4xl">account_circle</mat-icon>
+    </button>
+  </div>
+
+  <!-- Main Image Container -->
+  <div class="relative h-full w-full">
+    <!-- Background Image -->
+    <div class="absolute inset-0 bg-cover bg-center"
+         style="background-image: url('assets/images/coworking-space.jpg');">
+      <!-- Overlay opcional para mejor legibilidad -->
+      <div class="absolute inset-0 bg-black bg-opacity-5"></div>
+    </div>
+
+    <!-- Buttons Container -->
+    <div class="absolute inset-0 flex flex-col justify-between p-6 z-10">
+      <!-- Login Button - Top Left -->
+      <div class="flex justify-start">
+        <button mat-raised-button 
+                class="!bg-teal-300 !text-black !font-normal !text-lg !px-12 !py-3 !rounded-none hover:!bg-teal-400 transition-colors"
+                (click)="navigateToLogin()">
+          INICIO SESION
+        </button>
+      </div>
+
+      <!-- Reserve Button - Bottom Right -->
+      <div class="flex justify-end">
+        <button mat-raised-button 
+                class="!bg-teal-300 !text-black !font-normal !text-lg !px-12 !py-3 !rounded-none hover:!bg-teal-400 transition-colors"
+                (click)="navigateToReservation()">
+          RESERVAR AHORA
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
